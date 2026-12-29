@@ -162,3 +162,16 @@
   color: var(--color-primary-dark);
   font-weight: 600;
 }
+
+.statusError {
+  color: #f2a48a;
+}
+
+.statusError a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.honeypot {
+  display: none;
+}

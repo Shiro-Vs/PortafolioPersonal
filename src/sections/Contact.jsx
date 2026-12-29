@@ -10,10 +10,12 @@ import WhatsAppIcon from '../assets/icons/social/whatsapp.svg?react';
 import avatarPensando from '../assets/images/contact/avatar-pensando.webp';
 import styles from './Contact.module.css';
 
+const CONTACT_EMAIL = 'robert.vs@outlook.com';
+
 const CONTACT_LINKS = [
   {
-    label: 'robert.vs@outlook.com',
-    href: 'mailto:robert.vs@outlook.com',
+    label: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
     icon: MailIcon,
   },
   {
@@ -30,11 +32,10 @@ const CONTACT_LINKS = [
 
 export default function Contact() {
   const { t } = useLanguage();
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [formHeight, setFormHeight] = useState(null);
   const formRef = useRef(null);
   const messageRef = useRef(null);
-  const timeoutRef = useRef(null);
 
   useEffect(() => {
     const el = formRef.current;
@@ -44,13 +45,32 @@ export default function Contact() {
     return () => observer.disconnect();
   }, []);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    setStatus(t('contact.successMessage'));
-    formRef.current?.reset();
+    if (status === 'sending') return;
+    const form = e.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
+    setStatus('sending');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(fields),
+      });
+      // Se exige el { ok: true } de la función: un hosting estático podría
+      // responder 200 con index.html sin haber enviado nada.
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(`Contact failed: ${res.status}`);
+    } catch {
+      // No se limpia el formulario: la persona conserva lo que escribió.
+      setStatus('error');
+      return;
+    }
+
+    form.reset();
     if (messageRef.current) messageRef.current.style.height = '';
-    clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(() => setStatus(''), 5000);
+    setStatus('sent');
   }
 
   function handleMessageInput(e) {
@@ -105,11 +125,11 @@ export default function Contact() {
             <h3 className={styles.formHeading}>{t('contact.formHeading')}</h3>
             <label className={styles.field}>
               {t('contact.nameLabel')}
-              <input type="text" name="nombre" required />
+              <input type="text" name="nombre" autoComplete="name" maxLength={100} required />
             </label>
             <label className={styles.field}>
               {t('contact.emailLabel')}
-              <input type="email" name="correo" required />
+              <input type="email" name="correo" autoComplete="email" maxLength={254} required />
             </label>
             <label className={styles.field}>
               {t('contact.messageLabel')}
@@ -117,16 +137,30 @@ export default function Contact() {
                 ref={messageRef}
                 name="mensaje"
                 rows={4}
+                maxLength={5000}
                 required
                 onInput={handleMessageInput}
                 className={styles.message}
               />
             </label>
-            <Button type="submit" variant="primary">
-              {t('contact.submit')}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className={styles.honeypot}
+            />
+            <Button type="submit" variant="primary" aria-disabled={status === 'sending'}>
+              {t(status === 'sending' ? 'contact.sending' : 'contact.submit')}
             </Button>
             <p className={styles.status} role="status" aria-live="polite">
-              {status}
+              {status === 'sent' && t('contact.successMessage')}
+              {status === 'error' && (
+                <span className={styles.statusError}>
+                  {t('contact.errorMessage')} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                </span>
+              )}
             </p>
           </motion.form>
         </div>
