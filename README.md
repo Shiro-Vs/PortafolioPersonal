@@ -10,7 +10,7 @@ Portafolio web con animaciones, estilo Claymorphism y una mascota interactiva. M
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=black)
 
-- **React 19 + Vite** — SPA compilada a estático, desplegada en GitHub Pages.
+- **React 19 + Vite** — SPA compilada a estático, desplegada en Vercel.
 - **GSAP + ScrollTrigger** para scroll storytelling y timelines.
 - **Framer Motion** para micro-interacciones y física de resorte.
 - **Claymorphism** como sistema de diseño (sombras dobles, bordes suaves, paleta pastel).
@@ -37,7 +37,7 @@ npm run dev
 
 ## 🚢 Deploy
 
-Se despliega automáticamente a GitHub Pages vía GitHub Actions (`.github/workflows/deploy.yml`) en cada push a `main`. El dominio propio (`shirovs.online`) se preserva mediante `public/CNAME`.
+Vercel despliega automáticamente cada push a `main`. El dominio propio es [shirovs.lat](https://shirovs.lat).
 
 ## 📞 Contacto
 
