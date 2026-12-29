@@ -6,6 +6,10 @@ import Spring from '../../assets/icons/tech/spring.svg?react';
 import Html from '../../assets/icons/tech/html.svg?react';
 import Css from '../../assets/icons/tech/css.svg?react';
 import JavaScript from '../../assets/icons/tech/javascript.svg?react';
+import Angular from '../../assets/icons/tech/angular.svg?react';
+import Laravel from '../../assets/icons/tech/laravel.svg?react';
+import Livewire from '../../assets/icons/tech/livewire.svg?react';
+import MySQL from '../../assets/icons/tech/mysql.svg?react';
 import Card from './Card';
 import Button from './Button';
 import TechIcon from './TechIcon';
@@ -20,6 +24,10 @@ const TAG_ICONS = {
   HTML: Html,
   CSS: Css,
   JavaScript,
+  Angular,
+  Laravel,
+  Livewire,
+  MySQL,
 };
 
 export default function ExperienceCard({ id, tags, link, t }) {
@@ -33,14 +41,16 @@ export default function ExperienceCard({ id, tags, link, t }) {
         <span className={styles.period}>{t(`experience.items.${id}.period`)}</span>
       </div>
       <p className={styles.description}>{t(`experience.items.${id}.description`)}</p>
-      <div className={styles.tags}>
-        {tags.map((tag) => (
-          <span key={tag} className={styles.tag}>
-            {TAG_ICONS[tag] && <TechIcon icon={TAG_ICONS[tag]} size={14} />}
-            {tag}
-          </span>
-        ))}
-      </div>
+      {tags.length > 0 && (
+        <div className={styles.tags}>
+          {tags.map((tag) => (
+            <span key={tag} className={styles.tag}>
+              {TAG_ICONS[tag] && <TechIcon icon={TAG_ICONS[tag]} size={14} />}
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
       {link && (
         <Button as="a" href={link} target="_blank" rel="noreferrer" variant="secondary" className={styles.linkButton}>
           {t('experience.visitSite')}

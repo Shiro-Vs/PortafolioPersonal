@@ -17,6 +17,10 @@ import PostgreSql from '../assets/icons/tech/postgresql.svg?react';
 import Mysql from '../assets/icons/tech/mysql.svg?react';
 import Firebase from '../assets/icons/tech/firebase.svg?react';
 import Jwt from '../assets/icons/tech/jwt.svg?react';
+import Php from '../assets/icons/tech/php.svg?react';
+import Laravel from '../assets/icons/tech/laravel.svg?react';
+import Docker from '../assets/icons/tech/docker.svg?react';
+import GitHubActions from '../assets/icons/tech/github-actions.svg?react';
 import Git from '../assets/icons/tech/git.svg?react';
 import GitHub from '../assets/icons/tech/github.svg?react';
 import Railway from '../assets/icons/tech/railway.svg?react';
@@ -31,6 +35,7 @@ export const skillCategories = [
       { name: 'JavaScript', icon: JavaScript },
       { name: 'TypeScript', icon: TypeScript },
       { name: 'Python', icon: Python },
+      { name: 'PHP', icon: Php },
       { name: 'SQL', icon: Sql },
       { name: 'HTML', icon: Html },
       { name: 'CSS', icon: Css },
@@ -51,6 +56,7 @@ export const skillCategories = [
     items: [
       { name: 'Spring Boot', icon: Spring },
       { name: 'Django / DRF', icon: Django },
+      { name: 'Laravel', icon: Laravel },
       { name: 'Node.js', icon: NodeJs },
       { name: 'PostgreSQL', icon: PostgreSql },
       { name: 'MySQL', icon: Mysql },
@@ -63,6 +69,8 @@ export const skillCategories = [
     items: [
       { name: 'Git', icon: Git },
       { name: 'GitHub', icon: GitHub },
+      { name: 'GitHub Actions', icon: GitHubActions },
+      { name: 'Docker', icon: Docker },
       { name: 'Railway', icon: Railway },
       { name: 'VS Code', icon: VsCode },
       { name: 'MySQL Workbench', icon: MysqlWorkbench },

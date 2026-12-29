@@ -9,7 +9,7 @@ export const es = {
   },
   hero: {
     eyebrow: 'Hola, soy',
-    role: 'Full Stack Developer · Java/Spring Boot & React',
+    role: 'Desarrollador Full Stack · Análisis de Sistemas',
     subtitle:
       'Me gusta transformar ideas en soluciones simples y funcionales. Disfruto aprender por mi cuenta, resolver problemas y cuidar los detalles para que lo que construyo se sienta útil y agradable de usar.',
     words: ['Minimalismo', 'Rendimiento', 'UI/UX'],
@@ -71,6 +71,20 @@ export const es = {
     title: 'Experiencia',
     visitSite: 'Visitar sitio',
     items: {
+      satelcom: {
+        role: 'Practicante de Desarrollo de Software',
+        org: 'Satelcom Perú S.A.C.',
+        period: '09/2026 — Presente',
+        description:
+          'Elaboro la documentación de software de una plataforma SaaS de gestión escolar y participo en el desarrollo de su backend.',
+      },
+      yointi: {
+        role: 'Líder de Proyecto y Practicante Full Stack',
+        org: 'Yointi LATAM (Kay Paccha S.A.C.)',
+        period: '09/2026 — 12/2026',
+        description:
+          'Lideré y planifiqué el proyecto Sitio Digital (Angular y Laravel), donde integré permisos de miembros y gráficas interactivas. Para Imperial Parts Import SAC (Laravel, Livewire y MySQL) diseñé el modelo de datos e implementé el catálogo público con buscador y filtros, y el panel de administración.',
+      },
       vexa: {
         role: 'Cofundador & Líder Técnico',
         org: 'VEXA — estudio de software',
@@ -78,12 +92,19 @@ export const es = {
         description:
           'Cofundé VEXA junto a 3 socios (Frontend, Backend/Arquitectura, DevOps). Dirijo el desarrollo de Fivuza, un ERP para pequeños negocios con 6 módulos (ventas, inventario, RRHH, usuarios, dashboard, core), actualmente al 40% de avance. Diseñé y desplegué la landing corporativa de VEXA.',
       },
-      motiviza: {
-        role: 'Líder de equipo',
-        org: 'Motiviza+ — Hackathon UTP+ by Xpedition',
-        period: 'Junio 2025',
+      nutricred: {
+        role: 'Desarrollador Frontend y QA Tester',
+        org: 'NutriCRED — Hackathon PUCP Niño San Borja',
+        period: '2026',
         description:
-          'Lideré a un equipo de 6 personas en el diseño y desarrollo de un prototipo web interactivo en 48 horas, orientado a ayudar a estudiantes a gestionar su tiempo en cursos asincrónicos. Obtuvimos el 7.° puesto entregando una demo funcional dentro del plazo.',
+          'Participé en el proyecto NutriCRED como desarrollador frontend y responsable de pruebas (QA).',
+      },
+      motiviza: {
+        role: 'Líder de equipo y Desarrollador',
+        org: 'Motiviza+ — Hackathon UTP+ by Xpedition',
+        period: '2024',
+        description:
+          'Lideré a un equipo de 6 personas y participé como desarrollador en un prototipo web interactivo en 48 horas, orientado a ayudar a estudiantes a gestionar su tiempo en cursos asincrónicos. Obtuvimos el 7.° puesto entregando una demo funcional dentro del plazo.',
       },
     },
   },

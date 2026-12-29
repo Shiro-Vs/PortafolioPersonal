@@ -9,3 +9,8 @@
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: var(--space-md);
 }
+
+/* Con un número impar de tarjetas, la última ocupa toda la fila. */
+.grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
