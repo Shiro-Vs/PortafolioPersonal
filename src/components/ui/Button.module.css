@@ -12,6 +12,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
 }
 
 .button:active {
@@ -27,4 +28,17 @@
 .secondary {
   background: var(--color-surface);
   color: var(--color-text);
+  border: var(--border-clay-reflect);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-primary-dark);
+  border: 1px solid rgba(107, 147, 201, 0.32);
+  box-shadow: none;
+}
+
+.ghost:hover {
+  background: rgba(44, 79, 130, 0.18);
+  border-color: var(--color-primary-dark);
 }

@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
 import SectionTitle from '../components/ui/SectionTitle';
 import Button from '../components/ui/Button';
 import Footer from '../components/Footer';
+import SpaceDecor from '../components/ui/SpaceDecor';
 import MailIcon from '../assets/icons/social/mail.svg?react';
 import LinkedInIcon from '../assets/icons/social/linkedin.svg?react';
 import WhatsAppIcon from '../assets/icons/social/whatsapp.svg?react';
@@ -33,17 +34,7 @@ const CONTACT_LINKS = [
 export default function Contact() {
   const { t } = useLanguage();
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
-  const [formHeight, setFormHeight] = useState(null);
-  const formRef = useRef(null);
   const messageRef = useRef(null);
-
-  useEffect(() => {
-    const el = formRef.current;
-    if (!el || typeof ResizeObserver === 'undefined') return undefined;
-    const observer = new ResizeObserver(([entry]) => setFormHeight(entry.contentRect.height));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -82,13 +73,11 @@ export default function Contact() {
   return (
     <section id="contacto" className={styles.section}>
       <div className={styles.inner}>
+        <SpaceDecor variant="compass" className={styles.decorTopRight} />
         <SectionTitle eyebrow={t('contact.eyebrow')}>{t('contact.title')}</SectionTitle>
 
         <div className={styles.layout}>
-          <div
-            className={styles.contactColumn}
-            style={formHeight ? { maxHeight: `${formHeight}px` } : undefined}
-          >
+          <div className={styles.contactColumn}>
             <ul className={styles.contactLinks}>
               {CONTACT_LINKS.map(({ label, href, icon: Icon }) => (
                 <li key={href}>
@@ -114,7 +103,6 @@ export default function Contact() {
           </div>
 
           <motion.form
-            ref={formRef}
             className={`${styles.form} ${styles.formCard}`}
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 20 }}
@@ -136,7 +124,7 @@ export default function Contact() {
               <textarea
                 ref={messageRef}
                 name="mensaje"
-                rows={4}
+                rows={3}
                 maxLength={5000}
                 required
                 onInput={handleMessageInput}
@@ -151,7 +139,12 @@ export default function Contact() {
               aria-hidden="true"
               className={styles.honeypot}
             />
-            <Button type="submit" variant="primary" aria-disabled={status === 'sending'}>
+            <Button
+              type="submit"
+              variant="primary"
+              className={styles.submitButton}
+              aria-disabled={status === 'sending'}
+            >
               {t(status === 'sending' ? 'contact.sending' : 'contact.submit')}
             </Button>
             <p className={styles.status} role="status" aria-live="polite">

@@ -5,14 +5,23 @@
 }
 
 .inner {
-  max-width: 62rem;
+  position: relative;
+  max-width: var(--container-max);
   width: 100%;
   margin: 0 auto;
 }
 
+.decorTopRight {
+  top: -0.5rem;
+  right: 0.5rem;
+  width: 165px;
+  height: 165px;
+}
+
 .layout {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-xl);
 }
 
@@ -20,7 +29,7 @@
   display: flex;
   flex: 1 1 18rem;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   min-width: 0;
 }
 
@@ -34,12 +43,12 @@
 }
 
 .thinkingAvatar {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   align-self: center;
-  min-height: 0;
-  max-width: 100%;
-  max-height: 100%;
   width: auto;
+  height: auto;
+  max-width: min(100%, 21rem);
+  max-height: 22rem;
   object-fit: contain;
   filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.5));
 }
@@ -95,61 +104,67 @@
   height: 2.5rem;
   flex-shrink: 0;
   border-radius: var(--radius-full);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-clay-raised);
+  background: rgba(19, 25, 38, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--color-primary-dark);
-  transition: var(--transition-clay);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
 
 .contactLink:hover .contactIcon {
-  transform: scale(1.12);
-  box-shadow: var(--shadow-clay-raised), 0 0 14px rgba(111, 155, 181, 0.45);
+  transform: translateY(-2px);
+  border-color: rgba(107, 147, 201, 0.4);
+  background: var(--color-surface-hover);
 }
 
 .form {
-  flex: 1 1 27rem;
+  flex: 1 1 24rem;
+  max-width: 28rem;
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: 0.75rem;
 }
 
 .formCard {
-  background: var(--color-surface);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-clay-raised);
-  padding: var(--space-md);
+  background: rgba(19, 25, 38, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  padding: 1.25rem 1.4rem;
 }
 
 .formHeading {
-  margin: 0;
-  font-size: 1.1rem;
+  margin: 0 0 0.15rem;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--color-text);
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  font-weight: 600;
+  gap: 0.3rem;
+  font-size: 0.84rem;
+  font-weight: 500;
   color: var(--color-text-muted);
 }
 
 .field input,
 .field textarea {
   font-family: var(--font-body);
-  font-size: 1rem;
-  padding: 0.75rem 1rem;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: var(--color-bg);
-  box-shadow: var(--shadow-clay-pressed);
+  font-size: 0.92rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  background: rgba(11, 15, 23, 0.82);
   color: var(--color-text);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .field input:focus,
 .field textarea:focus {
-  outline: 2px solid var(--color-primary);
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(44, 79, 130, 0.34);
 }
 
 .message {
@@ -157,10 +172,21 @@
   overflow: hidden;
 }
 
+.submitButton {
+  padding: 0.65rem 1.35rem;
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
 .status {
-  min-height: 1.5em;
+  margin: 0;
+  font-size: 0.85rem;
   color: var(--color-primary-dark);
   font-weight: 600;
+}
+
+.status:empty {
+  display: none;
 }
 
 .statusError {

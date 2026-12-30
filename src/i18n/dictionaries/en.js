@@ -9,7 +9,7 @@ export const en = {
   },
   hero: {
     eyebrow: "Hi, I'm",
-    role: 'Full Stack Developer · Java/Spring Boot & React',
+    role: 'Full Stack Developer · Systems Analysis',
     subtitle:
       'I like turning ideas into simple, functional solutions. I enjoy learning on my own, solving problems, and caring about the details so that what I build feels useful and pleasant to use.',
     words: ['Minimalism', 'Performance', 'UI/UX'],
@@ -40,26 +40,31 @@ export const en = {
     linkLabels: { demo: 'Demo', frontend: 'Frontend', backend: 'Backend', repo: 'View repository', apiDocs: 'API Docs' },
     items: {
       eva: {
+        category: 'Mobile · AI',
         title: 'EVA — Personal Finance',
         description:
           'Personal finance mobile app: accounts, savings goals, expense planning, and an AI assistant (Google Gemini) to help make better financial decisions.',
       },
       sgi: {
+        category: 'Full Stack',
         title: 'SGI — Minimarket Management System',
         description:
           "Full stack system to digitize the operation of a minimarket chain (10 branches): an Angular interface to manage products, stock movements, branches, and users, consuming a REST API with 30 endpoints (7 modules), JWT authentication, and role-based access control (RBAC) for 4 roles, documented with Swagger/OpenAPI.",
       },
       saf: {
+        category: 'Full Stack',
         title: 'SAF Service — Auto Repair Shop Management',
         description:
           'Full stack system for an auto repair shop: a React interface to manage vehicles, clients, employees, attendance, and technical records, with a dashboard and differentiated roles (Admin, Mechanic), consuming a REST API with 32 endpoints (6 modules) built with Spring Boot.',
       },
       fivuza: {
+        category: 'SaaS ERP',
         title: 'Fivuza — Multi-tenant SaaS ERP',
         description:
           "Multi-tenant SaaS ERP: the internal panel and each client's ERP live in the same React project (split by route), consuming a REST API with data isolation per PostgreSQL schema (django-tenants) and JWT authentication.",
       },
       vantage: {
+        category: 'Web App',
         title: 'Vantage — Agile Project Management',
         description:
           'Web app to manage the Scrum methodology across companies: backlog, sprints, and ceremonies for different projects, with roles (Scrum Master, Product Owner, Dev), a Kanban board, and task assignment.',
@@ -69,8 +74,23 @@ export const en = {
   experience: {
     eyebrow: 'Journey',
     title: 'Experience',
+    hackathonsTitle: 'Hackathons',
     visitSite: 'Visit site',
     items: {
+      satelcom: {
+        role: 'Software Development Intern',
+        org: 'Satelcom Perú S.A.C.',
+        period: '09/2026 — Present',
+        description:
+          'I write the software documentation for a school management SaaS platform and contribute to its backend development.',
+      },
+      yointi: {
+        role: 'Project Lead & Full Stack Intern',
+        org: 'Yointi LATAM (Kay Paccha S.A.C.)',
+        period: '09/2026 — 12/2026',
+        description:
+          'Led and planned the Sitio Digital project (Angular and Laravel), where I integrated member permissions and interactive charts. For Imperial Parts Import SAC (Laravel, Livewire, and MySQL), I designed the data model and built the public catalog with search and filters, plus the admin panel.',
+      },
       vexa: {
         role: 'Co-founder & Tech Lead',
         org: 'VEXA — software studio',
@@ -78,12 +98,19 @@ export const en = {
         description:
           "Co-founded VEXA with 3 partners (Frontend, Backend/Architecture, DevOps). I lead development of Fivuza, an ERP for small businesses with 6 modules (sales, inventory, HR, users, dashboard, core), currently at 40% progress. I designed and deployed VEXA's corporate landing page.",
       },
-      motiviza: {
-        role: 'Team Lead',
-        org: 'Motiviza+ — UTP+ Hackathon by Xpedition',
-        period: 'June 2025',
+      nutricred: {
+        role: 'Frontend Developer & QA Tester',
+        org: 'NutriCRED — PUCP Niño San Borja Hackathon',
+        period: '2026',
         description:
-          'Led a team of 6 in designing and building an interactive web prototype in 48 hours, aimed at helping students manage their time in asynchronous courses. We placed 7th, delivering a working demo within the deadline.',
+          'Worked on the NutriCRED project as a frontend developer and QA tester.',
+      },
+      motiviza: {
+        role: 'Team Lead & Developer',
+        org: 'Motiviza+ — UTP+ Hackathon by Xpedition',
+        period: '2024',
+        description:
+          'Led a team of 6 and built a 48-hour web prototype for managing time in asynchronous courses (7th place).',
       },
     },
   },

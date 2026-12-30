@@ -4,6 +4,7 @@ import { useGsapScrollTrigger } from '../hooks/useGsapScrollTrigger';
 import { useLanguage } from '../i18n/LanguageContext';
 import SectionTitle from '../components/ui/SectionTitle';
 import ProjectCard from '../components/ui/ProjectCard';
+import SpaceDecor from '../components/ui/SpaceDecor';
 import styles from './Projects.module.css';
 
 export default function Projects() {
@@ -28,6 +29,8 @@ export default function Projects() {
 
   return (
     <section id="proyectos" className={styles.section} ref={scope}>
+      <SpaceDecor variant="gridPulse" className={styles.decorTopRight} />
+      <SpaceDecor variant="constellation" className={styles.decorBottomLeft} />
       <SectionTitle eyebrow={t('projects.eyebrow')}>{t('projects.title')}</SectionTitle>
       <div className={styles.grid}>
         {projects.map((project) => (
