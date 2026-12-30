@@ -40,26 +40,31 @@ export const es = {
     linkLabels: { demo: 'Demo', frontend: 'Frontend', backend: 'Backend', repo: 'Ver repositorio', apiDocs: 'API Docs' },
     items: {
       eva: {
+        category: 'Mobile · IA',
         title: 'EVA — Finanzas Personales',
         description:
           'Aplicación móvil de finanzas personales: cuentas, metas de ahorro, planificación de gastos y un asistente de IA (Google Gemini) para tomar mejores decisiones financieras.',
       },
       sgi: {
+        category: 'Full Stack',
         title: 'SGI — Sistema de Gestión de Minimarkets',
         description:
           'Sistema full stack para digitalizar la operación de una cadena de minimarkets (10 sucursales): interfaz en Angular para gestionar productos, movimientos, sucursales y usuarios, consumiendo una API REST de 30 endpoints (7 módulos) con autenticación JWT y control de acceso por 4 roles (RBAC), documentada con Swagger/OpenAPI.',
       },
       saf: {
+        category: 'Full Stack',
         title: 'SAF Service — Gestión para Taller Automotriz',
         description:
           'Sistema full stack para un taller automotriz: interfaz en React para administrar vehículos, clientes, empleados, asistencias y fichas técnicas, con dashboard y roles diferenciados (Admin, Mecánico), consumiendo una API REST de 32 endpoints (6 módulos) desarrollada con Spring Boot.',
       },
       fivuza: {
+        category: 'ERP SaaS',
         title: 'Fivuza — ERP SaaS Multi-tenant',
         description:
           'ERP SaaS multi-tenant: el panel interno y el ERP de cada cliente conviven en el mismo proyecto React (diferenciados por ruta), consumiendo una API REST con aislamiento de datos por esquema de PostgreSQL (django-tenants) y autenticación JWT.',
       },
       vantage: {
+        category: 'Web App',
         title: 'Vantage — Gestión Ágil de Proyectos',
         description:
           'Aplicación web para gestionar la metodología Scrum en empresas: backlog, sprints y ceremonias de distintos proyectos, con roles (Scrum Master, Product Owner, Dev), tablero Kanban y asignación de tareas.',
@@ -69,6 +74,7 @@ export const es = {
   experience: {
     eyebrow: 'Trayectoria',
     title: 'Experiencia',
+    hackathonsTitle: 'Hackathons',
     visitSite: 'Visitar sitio',
     items: {
       satelcom: {
@@ -104,7 +110,7 @@ export const es = {
         org: 'Motiviza+ — Hackathon UTP+ by Xpedition',
         period: '2024',
         description:
-          'Lideré a un equipo de 6 personas y participé como desarrollador en un prototipo web interactivo en 48 horas, orientado a ayudar a estudiantes a gestionar su tiempo en cursos asincrónicos. Obtuvimos el 7.° puesto entregando una demo funcional dentro del plazo.',
+          'Lideré un equipo de 6 personas y desarrollé un prototipo web en 48 h para gestionar el tiempo en cursos asincrónicos (7.° puesto).',
       },
     },
   },

@@ -1,5 +1,6 @@
 .section {
-  max-width: 88rem;
+  position: relative;
+  max-width: 72rem;
   margin: 0 auto;
   padding: var(--space-xl) var(--space-md);
   min-height: 100svh;
@@ -8,8 +9,54 @@
   justify-content: center;
 }
 
+.decorTopRight {
+  top: 2rem;
+  right: 1rem;
+  width: 170px;
+  height: 170px;
+}
+
+.decorBottomLeft {
+  bottom: 2.5rem;
+  left: 0.5rem;
+  width: 210px;
+  height: 155px;
+  opacity: 0.13;
+}
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-md);
+}
+
+.grid > * {
+  grid-column: span 2;
+}
+
+/* Con 5 proyectos, centra la segunda fila (4.º y 5.º) manteniendo el mismo ancho. */
+.grid > :nth-child(4):nth-last-child(2) {
+  grid-column: 2 / span 2;
+}
+
+.grid > :nth-child(5):last-child {
+  grid-column: 4 / span 2;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid > *,
+  .grid > :nth-child(4):nth-last-child(2),
+  .grid > :nth-child(5):last-child {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }

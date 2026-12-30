@@ -1,18 +1,34 @@
 .hero {
+  position: relative;
   min-height: 100svh;
   max-width: 100rem;
   margin: 0 auto;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 34rem) minmax(0, 42.5rem);
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--space-sm);
   padding: var(--space-xl) var(--space-md);
-  flex-wrap: wrap;
+}
+
+.decorTopLeft {
+  top: 3.5rem;
+  left: 2rem;
+  width: 210px;
+  height: 160px;
+}
+
+.decorBottomLeft {
+  bottom: 2.5rem;
+  left: 44%;
+  width: 130px;
+  height: 130px;
+  opacity: 0.12;
 }
 
 .content {
-  width: fit-content;
-  max-width: min(100%, 36rem);
+  width: 100%;
+  max-width: 36rem;
   text-align: left;
 }
 
@@ -31,28 +47,35 @@
 .role {
   display: block;
   font-weight: 600;
-  color: var(--color-text-muted);
-  margin-top: 0.25rem;
+  color: var(--color-primary-dark);
+  margin-top: 0.35rem;
   font-size: 1.05rem;
 }
 
 .subtitle {
   color: var(--color-text-muted);
-  font-size: 1.1rem;
-  line-height: 1.6;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin-top: var(--space-xs);
 }
 
 .tagline {
   margin-top: var(--space-sm);
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
   color: var(--color-text-muted);
+  min-height: 1.5em;
 }
 
 .actions {
   display: flex;
-  gap: var(--space-sm);
+  gap: 0.75rem;
   margin-top: var(--space-md);
   flex-wrap: wrap;
+}
+
+.actions > * {
+  padding: 0.78rem 1.35rem;
+  font-size: 0.95rem;
 }
 
 .photoSlot {
@@ -69,9 +92,9 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(111, 155, 181, 0.35) 0%,
-    rgba(111, 155, 181, 0.16) 40%,
-    rgba(111, 155, 181, 0) 65%
+    rgba(44, 79, 130, 0.32) 0%,
+    rgba(107, 147, 201, 0.13) 42%,
+    rgba(44, 79, 130, 0) 68%
   );
   filter: blur(4px);
   z-index: -1;
@@ -79,17 +102,19 @@
 
 .photo {
   position: relative;
-  width: clamp(340px, 42vw, 680px);
+  width: clamp(380px, 44vw, 680px);
+  max-width: 100%;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.55));
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .hero {
-    padding: var(--space-lg) var(--space-sm);
+    grid-template-columns: 1fr;
+    justify-items: center;
     text-align: center;
-    justify-content: center;
+    padding: var(--space-lg) var(--space-md);
   }
 
   .content {
@@ -100,11 +125,17 @@
     justify-content: center;
   }
 
-  .title {
-    font-size: clamp(2.25rem, 11vw, 3rem);
+  .photo {
+    max-width: min(80vw, 340px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: var(--space-lg) var(--space-sm);
   }
 
-  .photo {
-    width: min(80vw, 340px);
+  .title {
+    font-size: clamp(2.25rem, 11vw, 3rem);
   }
 }

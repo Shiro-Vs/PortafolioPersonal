@@ -1,0 +1,100 @@
+.decor {
+  position: absolute;
+  z-index: -1;
+  color: var(--color-primary-dark);
+  opacity: 0.16;
+  pointer-events: none;
+  user-select: none;
+}
+
+.decor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.spinSlow {
+  animation: spin 52s linear infinite;
+}
+
+.spinReverse {
+  animation: spin 64s linear infinite reverse;
+}
+
+.floatSlow {
+  animation: floatY 11s ease-in-out infinite;
+}
+
+.floatReverse {
+  animation: floatY 13s ease-in-out infinite reverse;
+}
+
+.driftSlow {
+  animation: drift 14s ease-in-out infinite;
+}
+
+.twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.twinkleDelay {
+  animation: twinkle 4.4s ease-in-out 1.4s infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(8px, -8px);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (max-width: 767px) {
+  .decor {
+    opacity: 0.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinSlow,
+  .spinReverse,
+  .floatSlow,
+  .floatReverse,
+  .driftSlow,
+  .twinkle,
+  .twinkleDelay {
+    animation: none;
+  }
+}

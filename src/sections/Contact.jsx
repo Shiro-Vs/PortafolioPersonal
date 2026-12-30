@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
 import SectionTitle from '../components/ui/SectionTitle';
 import Button from '../components/ui/Button';
 import Footer from '../components/Footer';
+import SpaceDecor from '../components/ui/SpaceDecor';
 import MailIcon from '../assets/icons/social/mail.svg?react';
 import LinkedInIcon from '../assets/icons/social/linkedin.svg?react';
 import WhatsAppIcon from '../assets/icons/social/whatsapp.svg?react';
@@ -31,18 +32,9 @@ const CONTACT_LINKS = [
 export default function Contact() {
   const { t } = useLanguage();
   const [status, setStatus] = useState('');
-  const [formHeight, setFormHeight] = useState(null);
   const formRef = useRef(null);
   const messageRef = useRef(null);
   const timeoutRef = useRef(null);
-
-  useEffect(() => {
-    const el = formRef.current;
-    if (!el || typeof ResizeObserver === 'undefined') return undefined;
-    const observer = new ResizeObserver(([entry]) => setFormHeight(entry.contentRect.height));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -62,13 +54,11 @@ export default function Contact() {
   return (
     <section id="contacto" className={styles.section}>
       <div className={styles.inner}>
+        <SpaceDecor variant="compass" className={styles.decorTopRight} />
         <SectionTitle eyebrow={t('contact.eyebrow')}>{t('contact.title')}</SectionTitle>
 
         <div className={styles.layout}>
-          <div
-            className={styles.contactColumn}
-            style={formHeight ? { maxHeight: `${formHeight}px` } : undefined}
-          >
+          <div className={styles.contactColumn}>
             <ul className={styles.contactLinks}>
               {CONTACT_LINKS.map(({ label, href, icon: Icon }) => (
                 <li key={href}>
@@ -116,13 +106,13 @@ export default function Contact() {
               <textarea
                 ref={messageRef}
                 name="mensaje"
-                rows={4}
+                rows={3}
                 required
                 onInput={handleMessageInput}
                 className={styles.message}
               />
             </label>
-            <Button type="submit" variant="primary">
+            <Button type="submit" variant="primary" className={styles.submitButton}>
               {t('contact.submit')}
             </Button>
             <p className={styles.status} role="status" aria-live="polite">

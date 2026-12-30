@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
+import { Download } from 'lucide-react';
 import Button from '../components/ui/Button';
 import Typewriter from '../components/ui/Typewriter';
 import AnimatedName from '../components/ui/AnimatedName';
+import SpaceDecor from '../components/ui/SpaceDecor';
 import { useLanguage } from '../i18n/LanguageContext';
 import avatarPhoto from '../assets/images/hero/avatar.webp';
 import styles from './Hero.module.css';
@@ -23,6 +25,8 @@ export default function Hero() {
 
   return (
     <section id="sobreMi" className={styles.hero}>
+      <SpaceDecor variant="constellation" className={styles.decorTopLeft} />
+      <SpaceDecor variant="compass" className={styles.decorBottomLeft} />
       <motion.div
         className={styles.content}
         variants={container}
@@ -45,14 +49,15 @@ export default function Hero() {
           <Typewriter words={t('hero.words')} />
         </motion.p>
         <motion.div variants={item} className={styles.actions}>
-          <Button as="a" href="#proyectos" variant="primary">
+          <Button as="a" href="/cv/CV-Robert-Vasquez.pdf" download variant="primary">
+            <Download size={16} aria-hidden="true" />
+            {t('hero.ctaCv')}
+          </Button>
+          <Button as="a" href="#proyectos" variant="secondary">
             {t('hero.ctaProjects')}
           </Button>
-          <Button as="a" href="#contacto" variant="secondary">
+          <Button as="a" href="#contacto" variant="ghost">
             {t('hero.ctaContact')}
-          </Button>
-          <Button as="a" href="/cv/CV-Robert-Vasquez.pdf" download variant="secondary">
-            {t('hero.ctaCv')}
           </Button>
         </motion.div>
       </motion.div>

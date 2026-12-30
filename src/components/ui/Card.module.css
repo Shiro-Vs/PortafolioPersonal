@@ -4,9 +4,14 @@
   border: var(--border-clay-reflect);
   box-shadow: var(--shadow-clay-raised), var(--shadow-clay-double-bevel);
   padding: var(--space-md);
-  transition: box-shadow var(--transition-clay);
+  transition: box-shadow var(--transition-clay), border-color var(--transition-clay);
 }
 
 .card:hover {
+  border-color: var(--border-clay-hover);
+  box-shadow: var(--shadow-clay-hover-subtle), var(--shadow-clay-double-bevel);
+}
+
+.interactive:hover {
   box-shadow: var(--shadow-clay-raised-hover), var(--shadow-clay-double-bevel);
 }

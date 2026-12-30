@@ -1,36 +1,47 @@
-import gsap from 'gsap';
-import { experience } from '../data/experience';
-import { useGsapScrollTrigger } from '../hooks/useGsapScrollTrigger';
+import { Trophy } from 'lucide-react';
+import { workExperience, hackathons } from '../data/experience';
 import { useLanguage } from '../i18n/LanguageContext';
 import SectionTitle from '../components/ui/SectionTitle';
 import ExperienceCard from '../components/ui/ExperienceCard';
+import SpaceDecor from '../components/ui/SpaceDecor';
 import styles from './Experience.module.css';
 
 export default function Experience() {
   const { t } = useLanguage();
-  const scope = useGsapScrollTrigger((scopeRef) => {
-    const cards = gsap.utils.toArray(`.${styles.grid} > *`, scopeRef.current);
-    gsap.set(cards, { opacity: 0, y: 32 });
-    gsap.to(cards, {
-      opacity: 1,
-      y: 0,
-      duration: 0.6,
-      stagger: 0.1,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: scopeRef.current,
-        start: 'top 75%',
-      },
-    });
-  });
 
   return (
-    <section id="experiencia" className={styles.section} ref={scope}>
+    <section id="experiencia" className={styles.section}>
+      <SpaceDecor variant="orbit" className={styles.decorOrbit} />
+      <SpaceDecor variant="rings" className={styles.decorRings} />
+
       <SectionTitle eyebrow={t('experience.eyebrow')}>{t('experience.title')}</SectionTitle>
-      <div className={styles.grid}>
-        {experience.map((item) => (
-          <ExperienceCard key={item.id} {...item} t={t} />
+
+      <div className={styles.workList}>
+        {workExperience.map((item) => (
+          <div key={item.id} className={styles.workRow}>
+            <div className={`${styles.sideMeta} ${item.current ? styles.sideMetaCurrent : ''}`}>
+              <span className={styles.sideLabel}>{item.label}</span>
+            </div>
+
+            <div className={styles.rowBody}>
+              <ExperienceCard {...item} t={t} />
+            </div>
+          </div>
         ))}
+      </div>
+
+      <div className={styles.hackathonsBlock}>
+        <h3 className={styles.subHeading}>
+          <Trophy size={14} aria-hidden="true" />
+          <span>{t('experience.hackathonsTitle')}</span>
+        </h3>
+        <div className={styles.hackathonsGrid}>
+          {hackathons.map((item) => (
+            <div key={item.id} className={styles.hackathonCard}>
+              <ExperienceCard {...item} compact t={t} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -4,7 +4,7 @@
 
 .divider {
   height: 1px;
-  max-width: 40rem;
+  max-width: var(--container-max);
   margin: 0 auto var(--space-md);
   background: linear-gradient(to right, transparent, var(--color-text-muted), transparent);
   opacity: 0.35;
@@ -16,7 +16,7 @@
   justify-content: center;
   align-items: center;
   gap: var(--space-sm);
-  max-width: 64rem;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 var(--space-md) var(--space-md);
   color: var(--color-text-muted);
