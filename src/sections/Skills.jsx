@@ -3,8 +3,8 @@ import { skillCategories } from '../data/skills';
 import { useGsapScrollTrigger } from '../hooks/useGsapScrollTrigger';
 import { useLanguage } from '../i18n/LanguageContext';
 import SectionTitle from '../components/ui/SectionTitle';
-import Card from '../components/ui/Card';
 import TechIcon from '../components/ui/TechIcon';
+import SpaceDecor from '../components/ui/SpaceDecor';
 import avatarSentado from '../assets/images/skills/avatar-sentado.webp';
 import avatarHerramientas from '../assets/images/skills/avatar-herramientas.webp';
 import styles from './Skills.module.css';
@@ -15,10 +15,12 @@ function CategoryBlock({ category, items, t }) {
       <h3 className={styles.categoryTitle}>{t(`skills.categories.${category}`)}</h3>
       <div className={styles.grid}>
         {items.map(({ name, icon }) => (
-          <Card key={name} className={styles.item}>
-            <TechIcon icon={icon} size={28} />
-            <span>{name}</span>
-          </Card>
+          <div key={name} className={styles.item}>
+            <span className={styles.iconBox}>
+              <TechIcon icon={icon} size={22} />
+            </span>
+            <span className={styles.itemName}>{name}</span>
+          </div>
         ))}
       </div>
     </div>
@@ -80,6 +82,8 @@ export default function Skills() {
 
   return (
     <section id="lenguajes" className={styles.section} ref={scope}>
+      <SpaceDecor variant="rings" className={styles.decorTopRight} />
+      <SpaceDecor variant="gridPulse" className={styles.decorBottomLeft} />
       <SectionTitle eyebrow={t('skills.eyebrow')}>{t('skills.title')}</SectionTitle>
 
       <div className={styles.layout}>

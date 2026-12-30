@@ -55,6 +55,7 @@ const TAG_ICONS = {
 
 export default function ProjectCard({ id, tags, image, links, t }) {
   const linkEntries = links ? Object.entries(links).filter(([, url]) => url) : [];
+  const category = t(`projects.items.${id}.category`);
 
   return (
     <Card className={styles.card}>
@@ -66,38 +67,41 @@ export default function ProjectCard({ id, tags, image, links, t }) {
             {t('projects.thumbFallback')}
           </span>
         )}
+        {category && <span className={styles.category}>{category}</span>}
       </div>
-      <h3 className={styles.title}>{t(`projects.items.${id}.title`)}</h3>
-      <p className={styles.description}>{t(`projects.items.${id}.description`)}</p>
-      <div className={styles.tags}>
-        {tags.map((tag) => (
-          <span key={tag} className={styles.tag}>
-            {TAG_ICONS[tag] && <TechIcon icon={TAG_ICONS[tag]} size={14} />}
-            {tag}
-          </span>
-        ))}
-      </div>
-      {linkEntries.length > 0 && (
-        <div className={styles.links}>
-          {linkEntries.map(([key, url]) => {
-            const Icon = LINK_ICONS[key] ?? GitHubIcon;
-            return (
-              <Button
-                key={key}
-                as="a"
-                href={url}
-                target="_blank"
-                rel="noreferrer"
-                variant="secondary"
-                className={styles.linkButton}
-              >
-                <Icon width={16} height={16} aria-hidden="true" />
-                {t(`projects.linkLabels.${key}`)}
-              </Button>
-            );
-          })}
+      <div className={styles.body}>
+        <h3 className={styles.title}>{t(`projects.items.${id}.title`)}</h3>
+        <p className={styles.description}>{t(`projects.items.${id}.description`)}</p>
+        <div className={styles.tags}>
+          {tags.map((tag) => (
+            <span key={tag} className={styles.tag}>
+              {TAG_ICONS[tag] && <TechIcon icon={TAG_ICONS[tag]} size={13} />}
+              {tag}
+            </span>
+          ))}
         </div>
-      )}
+        {linkEntries.length > 0 && (
+          <div className={styles.links}>
+            {linkEntries.map(([key, url]) => {
+              const Icon = LINK_ICONS[key] ?? GitHubIcon;
+              return (
+                <Button
+                  key={key}
+                  as="a"
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="secondary"
+                  className={styles.linkButton}
+                >
+                  <Icon width={15} height={15} aria-hidden="true" />
+                  {t(`projects.linkLabels.${key}`)}
+                </Button>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </Card>
   );
 }

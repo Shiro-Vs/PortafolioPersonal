@@ -1,26 +1,31 @@
 :root {
-  /* Color — paleta Claymorphism oscura, azul marino + acero */
-  --color-bg: #161d29;
-  --color-surface: #202a3a;
-  --color-primary: #6f9bb5;
-  /* Variante clara del primario: se usa como texto/acento sobre el fondo oscuro,
-     no como "versión oscura" — el nombre se mantiene para no romper referencias. */
-  --color-primary-dark: #9ec4d8;
-  --color-accent-lilac: #b2653f;
-  --color-accent-mint: #4f7a5c;
-  --color-text: #eceef0;
-  --color-text-muted: #9aa1a8;
-  --color-text-on-primary: #14181b;
+  /* Color — paleta Obsidiana + Azul Acero Profundo */
+  --color-bg: #0b0f17;
+  --color-surface: #131926;
+  --color-surface-hover: #1a2234;
+  --color-primary: #2c4f82;
+  /* Variante legible del primario para texto/acento sobre fondo oscuro */
+  --color-primary-dark: #6b93c9;
+  --color-accent-lilac: #4a6fa5;
+  --color-accent-mint: #10b981;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-text-on-primary: #f8fafc;
 
-  /* Sombras "clay" — sombra simple hacia abajo + inset sutil, ajustadas a fondo oscuro */
-  --shadow-clay-raised: 0 6px 14px rgba(0, 0, 0, 0.4), inset 1px 1px 2px rgba(255, 255, 255, 0.06);
-  --shadow-clay-pressed: inset 0 3px 8px rgba(0, 0, 0, 0.45);
-  --shadow-clay-soft: 0 4px 10px rgba(0, 0, 0, 0.3);
-  --shadow-clay-raised-hover: 0 14px 28px rgba(0, 0, 0, 0.5), inset 1px 1px 2px rgba(255, 255, 255, 0.1), inset -2px -2px 4px rgba(0, 0, 0, 0.25);
-  --shadow-clay-double-bevel: inset 2px 2px 3px rgba(255, 255, 255, 0.08), inset -3px -3px 6px rgba(0, 0, 0, 0.35);
+  /* Sombras — ajustadas a fondo obsidiana */
+  --shadow-clay-raised: 0 8px 20px rgba(0, 0, 0, 0.55), inset 1px 1px 1px rgba(255, 255, 255, 0.05);
+  --shadow-clay-pressed: inset 0 3px 8px rgba(0, 0, 0, 0.55);
+  --shadow-clay-soft: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-clay-raised-hover: 0 14px 28px rgba(0, 0, 0, 0.65), inset 1px 1px 2px rgba(255, 255, 255, 0.08), inset -2px -2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-clay-hover-subtle: 0 10px 24px rgba(0, 0, 0, 0.55), inset 1px 1px 1px rgba(255, 255, 255, 0.07);
+  --shadow-clay-double-bevel: inset 1px 1px 2px rgba(255, 255, 255, 0.06), inset -2px -2px 5px rgba(0, 0, 0, 0.4);
   --border-clay-reflect: 1px solid rgba(255, 255, 255, 0.07);
-  --glow-accent-mint: 0 0 0 1px rgba(79, 122, 92, 0.35), 0 0 24px rgba(79, 122, 92, 0.25);
-  --glow-accent-lilac: 0 0 0 1px rgba(178, 101, 63, 0.35), 0 0 24px rgba(178, 101, 63, 0.25);
+  --border-clay-hover: rgba(107, 147, 201, 0.32);
+  --glow-accent-mint: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 0 20px rgba(16, 185, 129, 0.25);
+  --glow-accent-lilac: 0 0 0 1px rgba(74, 111, 165, 0.35), 0 0 20px rgba(74, 111, 165, 0.25);
+
+  /* Layout */
+  --container-max: 68rem;
 
   /* Radios */
   --radius-sm: 16px;
@@ -29,7 +34,7 @@
   --radius-full: 999px;
 
   /* Tipografía */
-  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 
   /* Espaciado */

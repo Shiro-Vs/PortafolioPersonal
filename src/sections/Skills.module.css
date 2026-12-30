@@ -1,11 +1,27 @@
 .section {
-  max-width: 72rem;
+  position: relative;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: var(--space-xl) var(--space-md);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.decorTopRight {
+  top: 2.5rem;
+  right: 1rem;
+  width: 210px;
+  height: 175px;
+}
+
+.decorBottomLeft {
+  bottom: 2rem;
+  left: -1rem;
+  width: 150px;
+  height: 150px;
+  opacity: 0.13;
 }
 
 .layout {
@@ -28,24 +44,74 @@
 }
 
 .categoryTitle {
-  color: var(--color-text-muted);
-  font-size: 1rem;
-  margin-bottom: var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-primary-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.categoryTitle::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(96, 165, 250, 0.28), transparent);
 }
 
 .grid {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
+  gap: 0.7rem;
 }
 
 .item {
-  padding: 0.75rem 1.25rem;
-  font-family: var(--font-body);
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.15rem;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.06);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  transition:
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 260ms ease,
+    background-color 200ms ease;
+}
+
+.item:hover {
+  transform: translateY(-4px) scale(1.03);
+  background: var(--color-surface-hover);
+  box-shadow:
+    0 12px 22px rgba(0, 0, 0, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.iconBox {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  justify-content: center;
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.item:hover .iconBox {
+  transform: scale(1.1);
+}
+
+.itemName {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-text);
 }
 
 .illustrationWrap {

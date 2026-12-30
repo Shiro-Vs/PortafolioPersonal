@@ -40,26 +40,31 @@ export const en = {
     linkLabels: { demo: 'Demo', frontend: 'Frontend', backend: 'Backend', repo: 'View repository', apiDocs: 'API Docs' },
     items: {
       eva: {
+        category: 'Mobile · AI',
         title: 'EVA — Personal Finance',
         description:
           'Personal finance mobile app: accounts, savings goals, expense planning, and an AI assistant (Google Gemini) to help make better financial decisions.',
       },
       sgi: {
+        category: 'Full Stack',
         title: 'SGI — Minimarket Management System',
         description:
           "Full stack system to digitize the operation of a minimarket chain (10 branches): an Angular interface to manage products, stock movements, branches, and users, consuming a REST API with 30 endpoints (7 modules), JWT authentication, and role-based access control (RBAC) for 4 roles, documented with Swagger/OpenAPI.",
       },
       saf: {
+        category: 'Full Stack',
         title: 'SAF Service — Auto Repair Shop Management',
         description:
           'Full stack system for an auto repair shop: a React interface to manage vehicles, clients, employees, attendance, and technical records, with a dashboard and differentiated roles (Admin, Mechanic), consuming a REST API with 32 endpoints (6 modules) built with Spring Boot.',
       },
       fivuza: {
+        category: 'SaaS ERP',
         title: 'Fivuza — Multi-tenant SaaS ERP',
         description:
           "Multi-tenant SaaS ERP: the internal panel and each client's ERP live in the same React project (split by route), consuming a REST API with data isolation per PostgreSQL schema (django-tenants) and JWT authentication.",
       },
       vantage: {
+        category: 'Web App',
         title: 'Vantage — Agile Project Management',
         description:
           'Web app to manage the Scrum methodology across companies: backlog, sprints, and ceremonies for different projects, with roles (Scrum Master, Product Owner, Dev), a Kanban board, and task assignment.',
@@ -69,6 +74,7 @@ export const en = {
   experience: {
     eyebrow: 'Journey',
     title: 'Experience',
+    hackathonsTitle: 'Hackathons',
     visitSite: 'Visit site',
     items: {
       satelcom: {
@@ -104,7 +110,7 @@ export const en = {
         org: 'Motiviza+ — UTP+ Hackathon by Xpedition',
         period: '2024',
         description:
-          'Led a team of 6 and worked as a developer on an interactive web prototype in 48 hours, aimed at helping students manage their time in asynchronous courses. We placed 7th, delivering a working demo within the deadline.',
+          'Led a team of 6 and built a 48-hour web prototype for managing time in asynchronous courses (7th place).',
       },
     },
   },
