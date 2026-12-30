@@ -159,6 +159,8 @@ export const en = {
     emailLabel: 'Email',
     messageLabel: 'Message',
     submit: 'Send message',
+    sending: 'Sending…',
+    errorMessage: "Your message couldn't be sent. Try again or email me at",
     successMessage: "Thanks for your message. I'll get back to you soon!",
   },
 };

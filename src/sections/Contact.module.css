@@ -188,3 +188,16 @@
 .status:empty {
   display: none;
 }
+
+.statusError {
+  color: #f2a48a;
+}
+
+.statusError a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.honeypot {
+  display: none;
+}

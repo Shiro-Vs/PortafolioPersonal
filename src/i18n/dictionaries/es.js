@@ -159,6 +159,8 @@ export const es = {
     emailLabel: 'Correo',
     messageLabel: 'Mensaje',
     submit: 'Enviar mensaje',
+    sending: 'Enviando…',
+    errorMessage: 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme a',
     successMessage: 'Gracias por tu mensaje. ¡Te responderé pronto!',
   },
 };
