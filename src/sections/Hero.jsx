@@ -68,7 +68,14 @@ export default function Hero() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
       >
-        <img src={avatarPhoto} alt="Robert Vasquez Sanchez" className={styles.photo} />
+        <img
+          src={avatarPhoto}
+          alt="Robert Vasquez Sanchez"
+          width={1400}
+          height={1397}
+          fetchPriority="high"
+          className={styles.photo}
+        />
       </motion.div>
     </section>
   );

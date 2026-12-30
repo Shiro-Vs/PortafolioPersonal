@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { projects } from '../data/projects';
-import { useGsapScrollTrigger } from '../hooks/useGsapScrollTrigger';
+import { isMobileViewport, useGsapScrollTrigger } from '../hooks/useGsapScrollTrigger';
 import { useLanguage } from '../i18n/LanguageContext';
 import SectionTitle from '../components/ui/SectionTitle';
 import ProjectCard from '../components/ui/ProjectCard';
@@ -22,7 +22,7 @@ export default function Projects() {
       ease: 'back.out(1.6)',
       scrollTrigger: {
         trigger: scopeRef.current,
-        start: 'top 75%',
+        start: isMobileViewport() ? 'top 100%' : 'top 75%',
       },
     });
   });

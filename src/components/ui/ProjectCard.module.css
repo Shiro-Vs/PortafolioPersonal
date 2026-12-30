@@ -7,6 +7,13 @@
   transition: transform 220ms ease, box-shadow var(--transition-clay), border-color var(--transition-clay);
 }
 
+/* Igual que en Skills: evita que la transición compita con GSAP en táctil. */
+@media (hover: none) {
+  .card {
+    transition: none;
+  }
+}
+
 .card:hover {
   transform: translateY(-4px);
 }

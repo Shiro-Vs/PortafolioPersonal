@@ -19,6 +19,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Los adornos giratorios de cada sección sobresalen unos píxeles y
+   ensanchaban la página en móvil. `clip` no crea un contenedor de scroll. */
+main {
+  overflow-x: clip;
+}
+
 h1,
 h2 {
   font-family: var(--font-display);

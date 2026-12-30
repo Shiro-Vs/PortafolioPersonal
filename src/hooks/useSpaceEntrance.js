@@ -1,18 +1,19 @@
 import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { isMobileViewport } from './useGsapScrollTrigger';
 import { useReducedMotion } from './useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Simula acercarse a un "planeta": en escritorio cada <section> entra con
-// un zoom-in marcado, como si el viaje espacial se detuviera ahí. En móvil
-// se simplifica a solo fade (ver comentario más abajo) por rendimiento.
+// En escritorio cada <section> entra con un fade y un leve desplazamiento.
+// En móvil se omite: las secciones ya animan su contenido, y sumar ambos
+// fades dejaba la pantalla vacía durante el scroll.
 export function useSpaceEntrance() {
   const reduced = useReducedMotion();
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || isMobileViewport()) return;
 
     const ctx = gsap.context(() => {
       // Omitimos la primera sección (Hero), que ya anima al montar.

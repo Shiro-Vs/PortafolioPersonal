@@ -89,7 +89,7 @@ export default function Contact() {
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
           >
             <h3 className={styles.formHeading}>{t('contact.formHeading')}</h3>

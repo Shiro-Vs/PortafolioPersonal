@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { skillCategories } from '../data/skills';
-import { useGsapScrollTrigger } from '../hooks/useGsapScrollTrigger';
+import { isMobileViewport, useGsapScrollTrigger } from '../hooks/useGsapScrollTrigger';
 import { useLanguage } from '../i18n/LanguageContext';
 import SectionTitle from '../components/ui/SectionTitle';
 import TechIcon from '../components/ui/TechIcon';
@@ -28,6 +28,10 @@ function CategoryBlock({ category, items, t }) {
 }
 
 function animateIllustration(scopeRef, selector) {
+  // En móvil la ilustración queda fija: el parallax compite con la entrada
+  // por la misma propiedad (y) y mueve una imagen con sombra en cada frame.
+  if (isMobileViewport()) return;
+
   const illustration = scopeRef.current.querySelector(selector);
   if (!illustration) return;
 
@@ -62,17 +66,18 @@ function animateIllustration(scopeRef, selector) {
 export default function Skills() {
   const { t } = useLanguage();
   const scope = useGsapScrollTrigger((scopeRef) => {
+    const mobile = isMobileViewport();
     const items = gsap.utils.toArray(`.${styles.item}`, scopeRef.current);
     gsap.set(items, { opacity: 0, y: 20 });
     gsap.to(items, {
       opacity: 1,
       y: 0,
-      duration: 0.5,
-      stagger: 0.03,
+      duration: mobile ? 0.35 : 0.5,
+      stagger: mobile ? 0.01 : 0.03,
       ease: 'power2.out',
       scrollTrigger: {
         trigger: scopeRef.current,
-        start: 'top 75%',
+        start: mobile ? 'top 100%' : 'top 75%',
       },
     });
 

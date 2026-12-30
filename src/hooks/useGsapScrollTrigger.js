@@ -18,6 +18,12 @@ ScrollTrigger.config({
   ignoreMobileResize: true,
 });
 
+// En móvil las animaciones de entrada son más cortas y empiezan antes, para
+// que al hacer scroll no se vean huecos vacíos que "cargan" después.
+export function isMobileViewport() {
+  return window.matchMedia('(max-width: 767px)').matches;
+}
+
 // Un elemento DOM es controlado por GSAP o por Framer Motion, nunca por ambos.
 export function useGsapScrollTrigger(buildTimeline, deps = []) {
   const scope = useRef(null);

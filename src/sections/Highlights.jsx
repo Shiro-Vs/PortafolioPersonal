@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { highlights } from '../data/highlights';
-import { useGsapScrollTrigger } from '../hooks/useGsapScrollTrigger';
+import { isMobileViewport, useGsapScrollTrigger } from '../hooks/useGsapScrollTrigger';
 import { useLanguage } from '../i18n/LanguageContext';
 import styles from './Highlights.module.css';
 
@@ -17,7 +17,7 @@ export default function Highlights() {
       ease: 'power2.out',
       scrollTrigger: {
         trigger: scopeRef.current,
-        start: 'top 82%',
+        start: isMobileViewport() ? 'top 100%' : 'top 82%',
       },
     });
   });

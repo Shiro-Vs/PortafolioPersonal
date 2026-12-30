@@ -58,12 +58,22 @@ export default function Ambient() {
     let stars = [];
 
     function resize() {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      // Se mide el canvas (100lvh en CSS) y no window.innerHeight: en móvil la
+      // barra de direcciones cambia innerHeight al hacer scroll, y regenerar
+      // las estrellas en cada cambio hacía que el fondo pareciera recargarse.
+      const nextWidth = canvas.clientWidth;
+      const nextHeight = canvas.clientHeight;
+      if (stars.length && nextWidth === width && nextHeight === height) return;
+
+      const widthChanged = nextWidth !== width;
+      width = nextWidth;
+      height = nextHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Si solo cambió el alto se conservan las estrellas que ya están en pantalla.
+      if (stars.length && !widthChanged) return;
       const count = width < 768 ? 38 : 78;
       stars = createStars(width, height, count);
     }
